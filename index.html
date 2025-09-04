@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>discord.gg/KISS</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('https://media.discordapp.net/attachments/1348466079021797506/1352535595867701288/690EE44E-C45B-4BFC-AC05-DCC7227C5D7B.gif?ex=68ba88ee&is=68b9376e&hm=5e57625debed495040a50495f97ca9e21d2778a2ff342e0ba3b788538a594f0a&=') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Courier New', Courier, monospace;
+            color: #ea00ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        .image-container img {
+            width: 750px; 
+            height: auto;
+            border: 2px solid #ea00ff; 
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 255, 0.7); 
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #e012a2; 
+            text-shadow: 0px 0px 8px #6d063a, 0px 0px 15px #680c20, 0px 0px 25px #0000ff; 
+            letter-spacing: 4.5px; 
+            white-space: pre-wrap;
+        }
+        .text {
+            margin-top: 20px;
+            font-size: 3em; 
+            color: #ff00aa; 
+            text-shadow: 0px 0px 8px #ff0000, 0px 0px 15px #440434, 0px 0px 25px #ff00f2; 
+            letter-spacing: 4.5px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <img src="https://media.discordapp.net/attachments/1348466079021797506/1352535526258905120/IMG_6593.jpg?ex=68ba88de&is=68b9375e&hm=a9daffefab8a8474fc1bdb3e32f15eae2830f4be2b9793a936b2638eca11e617&=&format=webp" alt="Discord Image">
+    </div>
+    <audio autoplay loop>
+        <source src="https://media.discordapp.net/attachments/1348466079021797506/1352535526258905120/IMG_6593.jpg?ex=68ba88de&is=68b9375e&hm=a9daffefab8a8474fc1bdb3e32f15eae2830f4be2b9793a936b2638eca11e617&=&format=webp" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="info" id="ip-info">
+        <strong>IP: <span id="ip"></span></strong><br>
+        <span><strong>City:</strong> <span id="city"></span></span><br>
+        <span><strong>Region:</strong> <span id="region"></span></span><br>
+        <span><strong>Country:</strong> <span id="country"></span></span><br>
+        <span><strong>Location:</strong> <span id="loc"></span></span><br>
+        <span><strong>Organization:</strong> <span id="org"></span></span><br>
+        <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+    </div>
+    <div class="text">discord.gg/kiss</div>
+
+    <script>
+         fetch('https://ipinfo.io/json')
+        .then(response => response.json())
+        .then(data => {
+            delete data.readme;
+            const infoDiv = document.getElementById('ip-info');
+            infoDiv.textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
